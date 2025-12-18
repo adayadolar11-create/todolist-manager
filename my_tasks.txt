@@ -1,0 +1,5 @@
+dtugas akhir matdis|True|2025-12-24|Personal|jgn di tunda
+finishing altrik projek|False|2025-12-20|School|finish it
+tugas akhir altriks|False|2025-12-24|School|
+finishing pemdas proyek|False|2025-12-16|School|ayo dh mau deadline
+hahaha|True||Personal|
