@@ -1,9 +1,5 @@
 # -*- coding: utf-8 -*-
 
-################################################################################
-## KODE INI SUDAH DIPERBAIKI AGAR FULL SCREEN DAN TULISAN RAPI
-################################################################################
-
 from PySide6.QtCore import (QCoreApplication, QDate, QDateTime, QLocale,
     QMetaObject, QObject, QPoint, QRect,
     QSize, QTime, QUrl, Qt)
@@ -13,7 +9,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QLabel, QLineEdit, QListWidget,
     QListWidgetItem, QMainWindow, QMenuBar, QPushButton,
-    QSizePolicy, QStatusBar, QWidget, QVBoxLayout, QHBoxLayout, QSpacerItem)
+    QSizePolicy, QStatusBar, QWidget, QVBoxLayout, QHBoxLayout)
 
 class Ui_ToDoList(object):
     def setupUi(self, ToDoList):
@@ -27,13 +23,12 @@ class Ui_ToDoList(object):
         self.centralwidget = QWidget(ToDoList)
         self.centralwidget.setObjectName(u"centralwidget")
         
-        # --- MENAMBAHKAN LAYOUT UTAMA (Agar Responsif) ---
         self.verticalLayout = QVBoxLayout(self.centralwidget)
         self.verticalLayout.setObjectName(u"verticalLayout")
-        self.verticalLayout.setSpacing(15) # Jarak antar elemen
-        self.verticalLayout.setContentsMargins(20, 20, 20, 20) # Jarak dari pinggir
+        self.verticalLayout.setSpacing(15)
+        self.verticalLayout.setContentsMargins(20, 20, 20, 20)
         
-        # 1. JUDUL (LABEL)
+        # 1. JUDUL
         self.label = QLabel(self.centralwidget)
         self.label.setObjectName(u"label")
         font = QFont()
@@ -45,12 +40,12 @@ class Ui_ToDoList(object):
 "	font: 14pt \"Century\";\n"
 "    font-size: 35px;\n"
 "    font-weight: 600;\n"
-"    color: #5A4A66;\n"
+"    color: black;\n"
 "}")
         self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.verticalLayout.addWidget(self.label)
 
-        # 2. INPUT AREA (Baris Input & Tombol Add)
+        # 2. INPUT
         self.inputLayout = QHBoxLayout()
         self.inputLayout.setObjectName(u"inputLayout")
         
@@ -63,7 +58,7 @@ class Ui_ToDoList(object):
 "    border-radius: 12px;\n"
 "    padding: 6px 10px;\n"
 "    font-size: 14px;\n"
-"    color: #5A4A66;\n"
+"    color: black;\n"
 "}\n"
 "QLineEdit:focus {\n"
 "    border: 2px solid #C1A6FF;\n"
@@ -78,7 +73,7 @@ class Ui_ToDoList(object):
         self.pushButton_3.setStyleSheet(u"QPushButton {\n"
 "	font: 10pt \"Small Fonts\";\n"
 "    background-color: #DCCBFF;\n"
-"    color: #443C55;\n"
+"    color: black;\n"
 "    border-radius: 12px;\n"
 "    padding: 8px 14px;\n"
 "    font-size: 15px;\n"
@@ -109,13 +104,14 @@ class Ui_ToDoList(object):
         self.listWidget = QListWidget(self.centralwidget)
         self.listWidget.setObjectName(u"listWidget")
         self.listWidget.setStyleSheet(u"QListWidget {\n"
-"	color: rgb(0, 0, 0);\n"
+"	color: black;\n"
 "    background: #f8f3ff;\n"
 "    border-radius: 16px;\n"
 "    padding: 8px;\n"
 "    font-size: 14px;\n"
 "}\n"
 "QListWidget::item {\n"
+"    color: black;\n"
 "    background: #fdfaff;\n"
 "    margin: 4px;\n"
 "    padding: 8px;\n"
@@ -124,10 +120,11 @@ class Ui_ToDoList(object):
 "QListWidget::item:selected {\n"
 "    background: #e9dbff;\n"
 "    border: 1px solid #c8afff;\n"
-"    color: #352b45;\n"
+"    color: black;\n"
 "}\n"
 "QListWidget::item:hover {\n"
 "    background: #f4e8ff;\n"
+"    color: black;\n"
 "}\n"
 "QScrollBar:vertical {\n"
 "    border: none;\n"
@@ -144,7 +141,7 @@ class Ui_ToDoList(object):
         self.listWidget.setAlternatingRowColors(True)
         self.verticalLayout.addWidget(self.listWidget)
 
-        # 4. ACTION BUTTONS (Task Finished & Delete)
+        # 4. ACTION BUTTONS (Atas)
         self.actionLayout = QHBoxLayout()
         self.actionLayout.setObjectName(u"actionLayout")
         
@@ -154,7 +151,7 @@ class Ui_ToDoList(object):
         self.pushButton.setStyleSheet(u"QPushButton {\n"
 "	font: 10pt \"Small Fonts\";\n"
 "    background-color: #DCCBFF;\n"
-"    color: #443C55;\n"
+"    color: black;\n"
 "    border-radius: 12px;\n"
 "    padding: 8px 14px;\n"
 "    font-size: 15px;\n"
@@ -176,7 +173,7 @@ class Ui_ToDoList(object):
         self.pushButton_2.setStyleSheet(u"QPushButton {\n"
 "	font: 10pt \"Small Fonts\";\n"
 "    background-color: #DCCBFF;\n"
-"    color: #443C55;\n"
+"    color: black;\n"
 "    border-radius: 12px;\n"
 "    padding: 8px 14px;\n"
 "    font-size: 15px;\n"
@@ -193,14 +190,18 @@ class Ui_ToDoList(object):
         self.actionLayout.addWidget(self.pushButton_2)
         self.verticalLayout.addLayout(self.actionLayout)
 
-        # 5. SAVE & QUIT BUTTON
+        # --- [MODIFIKASI] BAGIAN BAWAH: SAVE & EXIT TERPISAH ---
+        self.bottomLayout = QHBoxLayout()
+        self.bottomLayout.setObjectName(u"bottomLayout")
+
+        # Tombol Simpan (pushButton_4)
         self.pushButton_4 = QPushButton(self.centralwidget)
         self.pushButton_4.setObjectName(u"pushButton_4")
         self.pushButton_4.setMinimumSize(QSize(0, 40))
         self.pushButton_4.setStyleSheet(u"QPushButton {\n"
 "	font: 10pt \"Small Fonts\";\n"
 "    background-color: #DCCBFF;\n"
-"    color: #443C55;\n"
+"    color: black;\n"
 "    border-radius: 12px;\n"
 "    padding: 8px 14px;\n"
 "    font-size: 15px;\n"
@@ -214,7 +215,33 @@ class Ui_ToDoList(object):
 "    padding-bottom: 6px;\n"
 "}\n"
 "")
-        self.verticalLayout.addWidget(self.pushButton_4)
+        self.bottomLayout.addWidget(self.pushButton_4)
+
+        # Tombol Keluar (Baru)
+        self.pushButton_exit = QPushButton(self.centralwidget)
+        self.pushButton_exit.setObjectName(u"pushButton_exit")
+        self.pushButton_exit.setMinimumSize(QSize(0, 40))
+        self.pushButton_exit.setStyleSheet(u"QPushButton {\n"
+"	font: 10pt \"Small Fonts\";\n"
+"    background-color: #e6ccec;\n" # Agak beda warnanya dikit
+"    color: black;\n"
+"    border-radius: 12px;\n"
+"    padding: 8px 14px;\n"
+"    font-size: 15px;\n"
+"}\n"
+"QPushButton:hover {\n"
+"    background-color: #dcb3e6;\n"
+"}\n"
+"QPushButton:pressed {\n"
+"    background-color: #cfa1dc;\n"
+"    padding-top: 10px;\n"
+"    padding-bottom: 6px;\n"
+"}\n"
+"")
+        self.bottomLayout.addWidget(self.pushButton_exit)
+        
+        self.verticalLayout.addLayout(self.bottomLayout)
+        # -------------------------------------------------------
 
         ToDoList.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(ToDoList)
@@ -228,7 +255,6 @@ class Ui_ToDoList(object):
         self.retranslateUi(ToDoList)
 
         QMetaObject.connectSlotsByName(ToDoList)
-    # setupUi
 
     def retranslateUi(self, ToDoList):
         ToDoList.setWindowTitle(QCoreApplication.translate("ToDoList", u"To-Do List Manager", None))
@@ -237,6 +263,6 @@ class Ui_ToDoList(object):
         self.pushButton_2.setText(QCoreApplication.translate("ToDoList", u"Delete Tasks", None))
         self.pushButton_3.setText(QCoreApplication.translate("ToDoList", u"Add Task", None))
         
-        # PERBAIKAN: Tulisan jadi satu baris
-        self.pushButton_4.setText(QCoreApplication.translate("ToDoList", u"Save & Quit", None))
-    # retranslateUi
+        # Update Nama Tombol
+        self.pushButton_4.setText(QCoreApplication.translate("ToDoList", u"Simpan Data", None))
+        self.pushButton_exit.setText(QCoreApplication.translate("ToDoList", u"Keluar", None))
